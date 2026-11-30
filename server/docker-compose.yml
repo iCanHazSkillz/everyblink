@@ -1,0 +1,30 @@
+# Everyblink backup server: a small WebDAV server (rclone) behind Caddy, which gets and renews an
+# HTTPS certificate for your domain by itself. See README.md.
+services:
+  webdav:
+    image: rclone/rclone:1.69
+    restart: unless-stopped
+    command: ["serve", "webdav", "/data", "--addr", ":8080", "--htpasswd", "/config/htpasswd"]
+    volumes:
+      - ./data:/data              # the backups (one folder per Everyblink backup)
+      - ./config:/config:ro       # htpasswd: who may sign in
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [webdav]
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env, e.g. DOMAIN=backup.example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

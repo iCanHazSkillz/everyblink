@@ -1,0 +1,13 @@
+# Caddy gets an HTTPS certificate for {$DOMAIN} automatically (ports 80 and 443 must reach it).
+{$DOMAIN} {
+	# Large moments and slow phones: no request size limit, generous timeouts.
+	request_body {
+		max_size 0
+	}
+	reverse_proxy webdav:8080 {
+		transport http {
+			read_timeout 10m
+			write_timeout 10m
+		}
+	}
+}

@@ -1,0 +1,13 @@
+# Home-network only: the WebDAV server on port 8080, plain http, no domain or certificate.
+# Everyblink allows http:// only for addresses on the local network (192.168.x.x, 10.x.x.x,
+# *.local). Don't forward this port to the internet; use docker-compose.yml for that.
+services:
+  webdav:
+    image: rclone/rclone:1.69
+    restart: unless-stopped
+    command: ["serve", "webdav", "/data", "--addr", ":8080", "--htpasswd", "/config/htpasswd"]
+    volumes:
+      - ./data:/data
+      - ./config:/config:ro
+    ports:
+      - "8080:8080"
