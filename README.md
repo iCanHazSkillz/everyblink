@@ -22,7 +22,9 @@ year, a trip, or anything else.
 
 No accounts, no ads, no tracking, and no Everyblink servers. Your moments stay on your phone
 and leave it only when you share or save them, or back them up to a place you choose. Place
-names are looked up on the phone, from a built-in list.
+names are looked up on the phone, from a built-in list. The only thing Everyblink fetches by
+itself is this repository's release list, to see whether an update is out (you can turn that off
+in Settings › Updates).
 
 ## Install
 
@@ -30,7 +32,9 @@ Everyblink needs **Android 15 or newer**.
 
 1. Download `Everyblink-<version>.apk` from the [latest release](../../releases/latest) on your phone.
 2. Open it. Android asks once to allow installs from your browser or file app: allow it, then **Install**.
-3. To update, install a newer APK the same way. Your moments stay.
+3. From 1.1.0 on, Everyblink tells you when a new version is out (Home banner, a notification, or
+   Settings › Updates) and installs it for you after you confirm. Your moments stay. On 1.0.0,
+   install the newer APK by hand once.
 
 Release APKs are signed with this certificate (SHA-256):
 `c1:3c:9b:c6:44:7a:01:97:29:74:68:9a:c8:4e:7d:fc:87:fe:32:97:a0:48:c2:42:46:fc:21:da:1a:67:15:0f`
